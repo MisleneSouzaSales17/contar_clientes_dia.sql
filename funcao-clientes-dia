@@ -1,0 +1,30 @@
+DELIMITER $$
+
+-- Função para contar clientes cadastrados em uma data específica
+CREATE FUNCTION contar_clientes_dia(data DATE)
+RETURNS INT
+DETERMINISTIC
+BEGIN
+  DECLARE total_clientes INT;
+
+  SELECT COUNT(*) INTO total_clientes
+  FROM clientes
+  WHERE data_cadastro = data;
+
+  RETURN total_clientes;
+END $$
+
+DELIMITER ;
+
+-- Para contar clientes cadastrados hoje:
+SELECT contar_clientes_dia(CURDATE()) AS clientes_cadastrados;
+
+--	Para contar clientes cadastrados em uma data específica:
+SELECT contar_clientes_dia('2025-12-05') AS clientes_cadastrados;
+
+CREATE TABLE clientes (
+  id_cliente INT AUTO_INCREMENT PRIMARY KEY,
+  nome VARCHAR(100) NOT NULL,
+  email VARCHAR(100),
+  data_cadastro DATE NOT NULL
+);
